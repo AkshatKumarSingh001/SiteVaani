@@ -66,55 +66,54 @@ Then open `http://localhost:3000`.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryTextColor': '#0F172A', 'secondaryTextColor': '#0F172A', 'tertiaryTextColor': '#0F172A', 'lineColor': '#EA580C', 'edgeLabelBackground': '#FEF3C7'}}}%%
-flowchart TB
-    subgraph Client["Client Layer — Warm Paper Mobile UI (Port 3000)"]
-        UI["static/index.html + styles.css + app.js"]
-        STT["Web Speech API (hi-IN / en-IN)"]
-        TTS["SpeechSynthesis Spoken Reply"]
-        CHITTHI["Perforated Hisaab Chitthi + WhatsApp Link"]
-        DEMO["Try Demo Chips + Manual Input + Edit Modals"]
+flowchart LR
+    subgraph C1["1. Browser Client (Port 3000)"]
+        direction TB
+        STT["Web Speech API + Try Chips"]
+        UI["Warm Paper UI + WhatsApp Chitthi"]
+        TTS["SpeechSynthesis Voice Reply"]
+        STT --> UI --> TTS
     end
 
-    subgraph API["Application Layer — FastAPI (app/main.py)"]
-        ROUTES["REST API + Static File Server"]
-        MODELS["Pydantic Schemas (app/models.py)"]
+    subgraph C2["2. FastAPI (app/main.py)"]
+        direction TB
+        API["REST API + Static Server"]
+        SCHEMAS["Pydantic Models (app/models.py)"]
+        API --- SCHEMAS
     end
 
-    subgraph NLU["Voice NLU Layer (app/parser.py)"]
-        OPT["Optional GEMINI_API_KEY Rewrite Hook"]
-        NORM["Devanagari-to-Hinglish + Phonetic + Hindi Number Normalizer"]
-        PARSE["Multi-Intent Extractor + Correction / Hisaab Engine"]
-        STATE["Ambiguity & High-Value Guardrail State Machine"]
+    subgraph C3["3. Voice NLU (app/parser.py)"]
+        direction TB
+        GEMINI["Optional GEMINI_API_KEY Hook"]
+        NORM["Devanagari + Hindi Numbers"]
+        RULES["Multi-Intent, Guardrails & Hisaab"]
+        GEMINI -.->|"Optional cleanup"| NORM
+        NORM --> RULES
     end
 
-    subgraph DB["Persistence Layer — SQLite (app/database.py)"]
-        SQLITE["sitevaani.db: sites, workers, attendance, kharchi, materials, action_history, pending_sessions"]
+    subgraph C4["4. SQLite (app/database.py)"]
+        direction TB
+        TABLES["sites, workers, attendance, kharchi, materials"]
+        LOG["action_history + pending_sessions"]
     end
 
-    STT --> UI
-    DEMO --> UI
-    UI -->|HTTP JSON| ROUTES
-    ROUTES <--> MODELS
-    ROUTES --> OPT
-    OPT -->|Fallback or Local Mode| NORM
-    NORM --> PARSE
-    PARSE <--> STATE
-    STATE <--> SQLITE
-    ROUTES <--> SQLITE
-    ROUTES --> UI
-    UI --> TTS
-    UI --> CHITTHI
+    UI -->|"POST /api/voice"| API
+    API -->|"Transcript"| NORM
+    RULES -->|"Commit / Query"| TABLES
+    RULES <-->|"Undo & Multi-Turn"| LOG
+    API <-->|"GET / PATCH / Undo"| TABLES
+    API -->|"JSON + Reply"| UI
 
     classDef clientLayer fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
     classDef apiLayer fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#0F172A
     classDef nluLayer fill:#FFFBEB,stroke:#D97706,stroke-width:2px,color:#0F172A
     classDef dbLayer fill:#ECFDF5,stroke:#059669,stroke-width:2px,color:#0F172A
     classDef box fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A
-    class Client clientLayer
-    class API apiLayer
-    class NLU nluLayer
-    class DB dbLayer
-    class UI,STT,TTS,CHITTHI,DEMO,ROUTES,MODELS,OPT,NORM,PARSE,STATE,SQLITE box
+    class C1 clientLayer
+    class C2 apiLayer
+    class C3 nluLayer
+    class C4 dbLayer
+    class STT,UI,TTS,API,SCHEMAS,GEMINI,NORM,RULES,TABLES,LOG box
     linkStyle default stroke:#EA580C,stroke-width:2.5px
 ```
 
