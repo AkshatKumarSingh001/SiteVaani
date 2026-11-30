@@ -64,7 +64,7 @@ Then open `http://localhost:3000`.
 
 ## System Architecture & Workflow
 
-![SiteVaani Architecture and Voice Workflow](docs/architecture.svg)
+![SiteVaani Architecture](docs/architecture.png)
 
 ---
 
@@ -169,7 +169,8 @@ SiteVaani/
 │   ├── styles.css           # Warm paper ledger design system & animations
 │   └── app.js               # Web Speech API (hi-IN/en-IN), TTS, mic probe, REST client
 ├── docs/
-│   └── architecture.svg     # Whiteboard architecture & workflow diagram
+│   ├── architecture.png     # Whiteboard architecture & workflow diagram
+│   └── architecture.svg     # Vector source for architecture diagram
 ├── tests/
 │   └── test_parser.py       # 9 unit & endpoint tests covering all NLU & UI flows
 ├── .dockerignore
