@@ -27,7 +27,7 @@
 **Starts cleanly with zero API keys and no `.env` file.**
 
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/AkshatKumarSingh001/SiteVaani.git
 cd SiteVaani
 docker compose up --build
 ```
@@ -258,6 +258,3 @@ All **9 test cases** in `tests/test_parser.py` pass:
 ## License
 
 MIT
-#   S i t e V a a n i  
- #   S i t e V a a n i  
- 
