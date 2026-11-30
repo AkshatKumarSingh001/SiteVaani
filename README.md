@@ -257,4 +257,4 @@ All **9 test cases** in `tests/test_parser.py` pass:
 
 ## License
 
-MIT
+This project is licensed under the [MIT License](LICENSE).
