@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 750" width="100%" role="img" aria-label="SiteVaani Voice Site Ledger Architecture and Workflow">
+  <defs>
+    <style>
+      text {
+        font-family: "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive, sans-serif;
+      }
+    </style>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#E5E7EB" stroke-width="2" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#1A1A1A" />
+    </marker>
+  </defs>
+    <rect x="0" y="0" width="1320" height="750" rx="16" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5" />
+  <text x="660" y="38" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="0.4" fill="#111111">SITEVAANI VOICE SITE LEDGER: ARCHITECTURE &amp; WORKFLOW</text>
+  <line x1="250" y1="47" x2="1070" y2="47" stroke="#1A1A1A" stroke-width="1.4" stroke-dasharray="6 3" />
+  <text x="430" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#111111">Architecture Diagram</text>
+  <text x="1095" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#111111">End-to-End Voice Flow</text>
+  <line x1="876" y1="62" x2="876" y2="600" stroke="#1A1A1A" stroke-width="1.6" />
+  <path d="M 137.0 102 L 137.0 158 A 83.0 10 0 0 0 303.0 158 L 303.0 102 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="2" />
+  <ellipse cx="220" cy="102" rx="83.0" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="220" y="128.88" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">SQLite DB</text>
+  <text x="220" y="144.88" text-anchor="middle" font-size="11.5" fill="#2B2B2B">sitevaani.db</text>
+  <text x="220" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">Pre-Seeded Data</text>
+  <rect x="20" y="248" width="210" height="394" rx="16" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="125" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">Browser Client (:3000)</text>
+  <rect x="34" y="290" width="182" height="86" rx="12" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="2" />
+  <text x="125.0" y="312" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">Mobile Paper UI</text>
+  <line x1="46" y1="320" x2="204" y2="320" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="3 2" />
+  <text x="48" y="339" text-anchor="start" font-size="11.5" fill="#222222">static/index.html</text>
+  <text x="48" y="357" text-anchor="start" font-size="11.5" fill="#222222">Today / Workers / Stock</text>
+  <rect x="34" y="410" width="182" height="86" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="125.0" y="432" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">Voice &amp; Demo Dock</text>
+  <line x1="46" y1="440" x2="204" y2="440" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="3 2" />
+  <text x="48" y="459" text-anchor="start" font-size="11.5" fill="#222222">Web Speech (hi-IN / en-IN)</text>
+  <text x="48" y="477" text-anchor="start" font-size="11.5" fill="#222222">4 Try Chips + Text Input</text>
+  <rect x="34" y="530" width="182" height="92" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="125.0" y="552" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">Outputs &amp; Slips</text>
+  <line x1="46" y1="560" x2="204" y2="560" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="3 2" />
+  <text x="48" y="579" text-anchor="start" font-size="11.5" fill="#222222">SpeechSynthesis TTS</text>
+  <text x="48" y="597" text-anchor="start" font-size="11.5" fill="#222222">WhatsApp Chitthi Slip</text>
+  <text x="48" y="615" text-anchor="start" font-size="11.5" fill="#222222">Edit &amp; Undo Modals</text>
+  <path d="M 125 410 L 125 379" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <path d="M 125 496 L 125 527" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="322" y="238" width="152" height="268" rx="12" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="2" />
+  <text x="398.0" y="313.0" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">FastAPI App</text>
+  <text x="398.0" y="335.0" text-anchor="middle" font-size="11.5" fill="#222222">app/main.py</text>
+  <text x="398.0" y="353.0" text-anchor="middle" font-size="11.5" fill="#222222">app/models.py</text>
+  <text x="398.0" y="371.0" text-anchor="middle" font-size="11.5" fill="#222222"></text>
+  <text x="398.0" y="389.0" text-anchor="middle" font-size="11.5" fill="#222222">/api/bootstrap</text>
+  <text x="398.0" y="407.0" text-anchor="middle" font-size="11.5" fill="#222222">/api/voice</text>
+  <text x="398.0" y="425.0" text-anchor="middle" font-size="11.5" fill="#222222">/api/entries/*</text>
+  <text x="398.0" y="443.0" text-anchor="middle" font-size="11.5" fill="#222222">/api/undo/*</text>
+  <path d="M 220 194 L 220 214 L 368 214 L 368 235" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="286" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Seeds &amp; Reads</text>
+  <path d="M 398 238 L 398 130 L 306 130" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="426" y="184" text-anchor="start" font-size="11" font-weight="700" fill="#111111">Commits</text>
+  <path d="M 322 333 L 233 333" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="276" y="323" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">JSON State</text>
+  <path d="M 230 452 L 319 452" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="276" y="442" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">/api/voice</text>
+  <path d="M 230 576 L 362 576 L 362 509" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="296" y="566" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Edit / Undo</text>
+  <rect x="572" y="98" width="250" height="86" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="697.0" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">1. Input Normalizer</text>
+  <line x1="584" y1="128" x2="810" y2="128" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="3 2" />
+  <text x="586" y="147" text-anchor="start" font-size="11.5" fill="#222222">- Devanagari to Hinglish</text>
+  <text x="586" y="165" text-anchor="start" font-size="11.5" fill="#222222">- Hindi numbers &amp; phonetics</text>
+  <rect x="572" y="210" width="250" height="86" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="697.0" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">2. Multi-Intent Parser</text>
+  <line x1="584" y1="240" x2="810" y2="240" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="3 2" />
+  <text x="586" y="259" text-anchor="start" font-size="11.5" fill="#222222">- Haziri, Kharchi, Material</text>
+  <text x="586" y="277" text-anchor="start" font-size="11.5" fill="#222222">- In-place Corrections &amp; Undo</text>
+  <rect x="572" y="322" width="250" height="86" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="697.0" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">3. State &amp; Guardrails</text>
+  <line x1="584" y1="352" x2="810" y2="352" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="3 2" />
+  <text x="586" y="371" text-anchor="start" font-size="11.5" fill="#222222">- Raju Mistri vs Beldar</text>
+  <text x="586" y="389" text-anchor="start" font-size="11.5" fill="#222222">- Confirm &gt; Rs 2,000 / &gt; 200</text>
+  <rect x="572" y="434" width="250" height="86" rx="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="697.0" y="456" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">4. Hisaab &amp; Zero-Key</text>
+  <line x1="584" y1="464" x2="810" y2="464" stroke="#1A1A1A" stroke-width="1.2" stroke-dasharray="3 2" />
+  <text x="586" y="483" text-anchor="start" font-size="11.5" fill="#222222">- (days * rate) - kharchi</text>
+  <text x="586" y="501" text-anchor="start" font-size="11.5" fill="#222222">- Optional GEMINI_API_KEY</text>
+  <path d="M 474 278 L 508 278 L 508 141 L 569 141" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="538" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Transcript</text>
+  <path d="M 474 318 L 522 318 L 522 253 L 569 253" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="544" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Extracts</text>
+  <path d="M 474 365 L 569 365" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="522" y="356" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Checks</text>
+  <path d="M 474 477 L 569 477" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="522" y="468" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Hisaab</text>
+  <path d="M 474.0 596 L 474.0 648 A 84.0 10 0 0 0 642.0 648 L 642.0 596 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="2" />
+  <ellipse cx="558" cy="596" rx="84.0" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="558" y="620.96" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">action_history</text>
+  <text x="558" y="636.96" text-anchor="middle" font-size="11.5" fill="#2B2B2B">Batch Undo Log</text>
+  <path d="M 680.0 596 L 680.0 648 A 84.0 10 0 0 0 848.0 648 L 848.0 596 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="2" />
+  <ellipse cx="764" cy="596" rx="84.0" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="764" y="620.96" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">pending_sessions</text>
+  <text x="764" y="636.96" text-anchor="middle" font-size="11.5" fill="#2B2B2B">Multi-turn State</text>
+  <path d="M 596 520 L 596 583" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="632" y="554" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Snapshots</text>
+  <path d="M 822 365 L 850 365 L 850 554 L 764 554 L 764 583" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="806" y="545" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Holds State</text>
+  <path d="M 680 622 L 645 622" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="916" y="98" width="366" height="42" rx="10" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="2" />
+  <text x="1099.0" y="124.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Start: Voice Mic (hi-IN) or Demo Chip</text>
+  <path d="M 1099 140 L 1099 155" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="916" y="158" width="366" height="40" rx="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="1099.0" y="183.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">POST /api/voice + active_site_id</text>
+  <path d="M 1099 198 L 1099 213" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="916" y="216" width="366" height="40" rx="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="1099.0" y="241.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Devanagari, Phonetic &amp; Number Norm</text>
+  <path d="M 1099 256 L 1099 271" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="916" y="274" width="366" height="40" rx="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="1099.0" y="299.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Ambiguous Name? (Kaunsa Raju?)</text>
+  <path d="M 1099 314 L 1099 329" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="916" y="332" width="366" height="40" rx="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="1099.0" y="357.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Guardrail? (&gt; Rs 2,000 or &gt; 200 units)</text>
+  <path d="M 1099 372 L 1099 387" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="916" y="390" width="366" height="40" rx="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="1099.0" y="415.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Commit / Correct / Undo in SQLite</text>
+  <path d="M 1099 430 L 1099 445" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="916" y="448" width="366" height="40" rx="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="1099.0" y="473.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Speak Hindi TTS + Update All 3 Tabs</text>
+  <path d="M 1099 488 L 1099 503" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="916" y="506" width="366" height="42" rx="10" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="2" />
+  <text x="1099.0" y="532.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Output: WhatsApp Hisaab Chitthi</text>
+  <rect x="888" y="612" width="414" height="108" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2" />
+  <text x="1095" y="633" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111111">Zero-Key Container Runtime</text>
+  <rect x="898" y="646" width="68" height="56" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6" />
+  <text x="932" y="670" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">docker</text>
+  <text x="932" y="687" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111111">compose up</text>
+  <path d="M 966 674 L 973 674" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="978" y="646" width="68" height="56" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6" />
+  <text x="1012" y="670" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">Auto-Seed</text>
+  <text x="1012" y="687" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111111">SQLite DB</text>
+  <path d="M 1046 674 L 1053 674" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="1058" y="646" width="68" height="56" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6" />
+  <text x="1092" y="670" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">Voice /</text>
+  <text x="1092" y="687" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111111">Demo Chip</text>
+  <path d="M 1126 674 L 1133 674" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="1138" y="646" width="68" height="56" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6" />
+  <text x="1172" y="670" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">Edit Rs /</text>
+  <text x="1172" y="687" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111111">Undo</text>
+  <path d="M 1206 674 L 1213 674" fill="none" stroke="#1A1A1A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="1218" y="646" width="68" height="56" rx="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6" />
+  <text x="1252" y="670" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">WhatsApp</text>
+  <text x="1252" y="687" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111111">Chitthi</text>
+</svg>

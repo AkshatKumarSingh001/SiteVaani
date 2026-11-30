@@ -62,60 +62,9 @@ Then open `http://localhost:3000`.
 
 ---
 
-## System Architecture
+## System Architecture & Workflow
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryTextColor': '#0F172A', 'secondaryTextColor': '#0F172A', 'tertiaryTextColor': '#0F172A', 'lineColor': '#EA580C', 'edgeLabelBackground': '#FEF3C7'}}}%%
-flowchart LR
-    subgraph C1["1. Browser Client (Port 3000)"]
-        direction TB
-        STT["Web Speech API + Try Chips"]
-        UI["Warm Paper UI + WhatsApp Chitthi"]
-        TTS["SpeechSynthesis Voice Reply"]
-        STT --> UI --> TTS
-    end
-
-    subgraph C2["2. FastAPI (app/main.py)"]
-        direction TB
-        API["REST API + Static Server"]
-        SCHEMAS["Pydantic Models (app/models.py)"]
-        API --- SCHEMAS
-    end
-
-    subgraph C3["3. Voice NLU (app/parser.py)"]
-        direction TB
-        GEMINI["Optional GEMINI_API_KEY Hook"]
-        NORM["Devanagari + Hindi Numbers"]
-        RULES["Multi-Intent, Guardrails & Hisaab"]
-        GEMINI -.->|"Optional cleanup"| NORM
-        NORM --> RULES
-    end
-
-    subgraph C4["4. SQLite (app/database.py)"]
-        direction TB
-        TABLES["sites, workers, attendance, kharchi, materials"]
-        LOG["action_history + pending_sessions"]
-    end
-
-    UI -->|"POST /api/voice"| API
-    API -->|"Transcript"| NORM
-    RULES -->|"Commit / Query"| TABLES
-    RULES <-->|"Undo & Multi-Turn"| LOG
-    API <-->|"GET / PATCH / Undo"| TABLES
-    API -->|"JSON + Reply"| UI
-
-    classDef clientLayer fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
-    classDef apiLayer fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#0F172A
-    classDef nluLayer fill:#FFFBEB,stroke:#D97706,stroke-width:2px,color:#0F172A
-    classDef dbLayer fill:#ECFDF5,stroke:#059669,stroke-width:2px,color:#0F172A
-    classDef box fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A
-    class C1 clientLayer
-    class C2 apiLayer
-    class C3 nluLayer
-    class C4 dbLayer
-    class STT,UI,TTS,API,SCHEMAS,GEMINI,NORM,RULES,TABLES,LOG box
-    linkStyle default stroke:#EA580C,stroke-width:2.5px
-```
+![SiteVaani Architecture and Voice Workflow](docs/architecture.svg)
 
 ---
 
@@ -219,6 +168,8 @@ SiteVaani/
 │   ├── index.html           # Mobile-first shell, tabs, voice dock, chitthi & edit modals
 │   ├── styles.css           # Warm paper ledger design system & animations
 │   └── app.js               # Web Speech API (hi-IN/en-IN), TTS, mic probe, REST client
+├── docs/
+│   └── architecture.svg     # Whiteboard architecture & workflow diagram
 ├── tests/
 │   └── test_parser.py       # 9 unit & endpoint tests covering all NLU & UI flows
 ├── .dockerignore
