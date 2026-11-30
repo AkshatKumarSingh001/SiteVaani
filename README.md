@@ -65,6 +65,7 @@ Then open `http://localhost:3000`.
 ## System Architecture
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryTextColor': '#0F172A', 'secondaryTextColor': '#0F172A', 'tertiaryTextColor': '#0F172A', 'lineColor': '#EA580C', 'edgeLabelBackground': '#FEF3C7'}}}%%
 flowchart TB
     subgraph Client["Client Layer — Warm Paper Mobile UI (Port 3000)"]
         UI["static/index.html + styles.css + app.js"]
@@ -104,10 +105,17 @@ flowchart TB
     UI --> TTS
     UI --> CHITTHI
 
-    classDef layer fill:#F5F2EB,stroke:#DDD7C9,color:#1C1B18
-    classDef node fill:#FFFFFF,stroke:#635F56,color:#1C1B18
-    class Client,API,NLU,DB layer
-    class UI,STT,TTS,CHITTHI,DEMO,ROUTES,MODELS,OPT,NORM,PARSE,STATE,SQLITE node
+    classDef clientLayer fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    classDef apiLayer fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#0F172A
+    classDef nluLayer fill:#FFFBEB,stroke:#D97706,stroke-width:2px,color:#0F172A
+    classDef dbLayer fill:#ECFDF5,stroke:#059669,stroke-width:2px,color:#0F172A
+    classDef box fill:#FFFFFF,stroke:#334155,stroke-width:1.5px,color:#0F172A
+    class Client clientLayer
+    class API apiLayer
+    class NLU nluLayer
+    class DB dbLayer
+    class UI,STT,TTS,CHITTHI,DEMO,ROUTES,MODELS,OPT,NORM,PARSE,STATE,SQLITE box
+    linkStyle default stroke:#EA580C,stroke-width:2.5px
 ```
 
 ---
@@ -115,6 +123,7 @@ flowchart TB
 ## End-to-End Voice & Multi-Turn Flow
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryTextColor': '#0F172A', 'secondaryTextColor': '#0F172A', 'tertiaryTextColor': '#0F172A', 'lineColor': '#F59E0B', 'edgeLabelBackground': '#FEF3C7'}}}%%
 flowchart TD
     START(["Contractor speaks Hindi/Hinglish/Devanagari or taps Demo Chip"]) --> POST["POST /api/voice with transcript, active_site_id, session_id"]
     POST --> NORM["Normalize Devanagari, phonetics, and Hindi number words"]
@@ -139,12 +148,17 @@ flowchart TD
     CHECK -->|"Weekly Hisaab query"| HISAAB["Compute days_worked * daily_rate - total_kharchi"]
     HISAAB --> SLIP["Speak net payable + render Hisaab breakdown / WhatsApp Chitthi"]
 
-    classDef accent fill:#FCEEE8,stroke:#D44D1A,color:#1C1B18
-    classDef safe fill:#EAF4EE,stroke:#1F6F4A,color:#1C1B18
-    classDef neutral fill:#FFFFFF,stroke:#DDD7C9,color:#1C1B18
-    class START,POST,NORM,CHECK,GUARD neutral
-    class AMB,ASK_ROLE,HOLD,ASK_CONF accent
-    class COMMIT,RESP,CORR,HISAAB,SLIP,DISCARD safe
+    classDef entry fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    classDef decision fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#0F172A
+    classDef warn fill:#FFEDD5,stroke:#EA580C,stroke-width:2px,color:#0F172A
+    classDef safe fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#0F172A
+    classDef cancel fill:#FFE4E6,stroke:#E11D48,stroke-width:2px,color:#0F172A
+    class START,POST,NORM entry
+    class CHECK,GUARD decision
+    class AMB,ASK_ROLE,HOLD,ASK_CONF warn
+    class COMMIT,RESP,CORR,HISAAB,SLIP safe
+    class DISCARD cancel
+    linkStyle default stroke:#F59E0B,stroke-width:2.5px
 ```
 
 ---
