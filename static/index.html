@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#F5F2EB" />
+  <title>SiteVaani — Voice Site Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=7" />
+</head>
+<body>
+  <div class="sv-stage-wrap">
+    <div class="sv-phone">
+      <!-- Top Header -->
+      <header class="sv-header">
+        <div class="sv-header-top">
+          <div class="sv-brand">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="sv-logo-svg">
+              <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#FFFFFF" stroke="currentColor" stroke-width="2" />
+              <path d="M9.5 6.5v19" stroke="var(--sv-terra)" stroke-width="2" stroke-linecap="round" />
+              <path d="M13 16h1.6l1.7-5.2 2.6 10.4 2.4-7.4 1.3 2.2H25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="sv-brand-name">SiteVaani</span>
+          </div>
+
+          <div class="sv-header-actions">
+            <button id="speechLangBtn" type="button" class="sv-lang-pill" title="Switch speech recognition language">hi-IN</button>
+            <button id="muteToggleBtn" type="button" class="sv-icon-btn" aria-pressed="false" title="Reply audio on/off" aria-label="Toggle spoken reply audio">
+              <svg id="volOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-20">
+                <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+                <path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>
+              </svg>
+              <svg id="volOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-20" hidden>
+                <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+                <line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>
+              </svg>
+            </button>
+            <button id="engineBadgeBtn" type="button" class="sv-engine-pill" aria-expanded="false" aria-haspopup="dialog">
+              <span class="sv-dot-haziri" aria-hidden="true"></span>
+              <span id="engineBadgeText">Local Voice</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Segmented Site Selector -->
+        <div class="sv-site-wrap">
+          <div id="siteRadioGroup" class="sv-site-track" role="radiogroup" aria-label="Active Construction Site">
+            <span id="siteThumb" class="sv-site-thumb" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- 3-Metric Summary Strip -->
+        <div class="sv-summary-wrap">
+          <div class="sv-summary-strip">
+            <div class="sv-metric-box">
+              <p class="sv-metric-label"><span class="sv-sq sv-sq-haziri"></span>Haziri <span>aaj</span></p>
+              <p id="sumAttendance" class="sv-metric-val">0</p>
+            </div>
+            <div class="sv-metric-box">
+              <p class="sv-metric-label"><span class="sv-sq sv-sq-kharchi"></span>Kharchi <span>aaj</span></p>
+              <p id="sumKharchi" class="sv-metric-val">₹0</p>
+            </div>
+            <div class="sv-metric-box">
+              <p class="sv-metric-label"><span class="sv-sq sv-sq-ink"></span>Payable <span>7 din</span></p>
+              <p id="sumPayable" class="sv-metric-val">₹0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="sv-tabs" role="tablist" aria-label="Ledger sections">
+          <button id="tab-btn-today" class="sv-tab-btn active" role="tab" aria-selected="true" data-tab="today">
+            <span>Today</span>
+          </button>
+          <button id="tab-btn-workers" class="sv-tab-btn" role="tab" aria-selected="false" data-tab="workers">
+            <span>Workers <span class="sv-tab-sub">(Hisaab)</span></span>
+          </button>
+          <button id="tab-btn-stock" class="sv-tab-btn" role="tab" aria-selected="false" data-tab="stock">
+            <span>Stock</span>
+          </button>
+          <span id="tabIndicator" class="sv-tab-indicator" aria-hidden="true"></span>
+        </nav>
+      </header>
+
+      <!-- Main Scrollable Ledger Body -->
+      <main class="sv-main">
+        <!-- TODAY TAB -->
+        <section id="tab-today" class="sv-panel active" role="tabpanel">
+          <div class="sv-sec-head">
+            <h2>Aaj <span id="todayDateLabel" class="sv-sec-sub"></span></h2>
+            <p id="todayCountLabel" class="sv-mono-count">0 entries</p>
+          </div>
+          <div id="todayFeed"></div>
+        </section>
+
+        <!-- WORKERS TAB -->
+        <section id="tab-workers" class="sv-panel" role="tabpanel" hidden>
+          <div class="sv-sec-head">
+            <h2>Workers <span id="workersWeekLabel" class="sv-sec-sub"></span></h2>
+            <p id="workersCountLabel" class="sv-mono-count">0 workers</p>
+          </div>
+          <ul id="workersList" class="sv-ledger-list"></ul>
+          <div id="bulkAttendanceSection" class="sv-bulk-wrap" hidden></div>
+          <div class="sv-sticky-footer">
+            <div class="sv-payable-bar">
+              <div class="sv-payable-info">
+                <p class="sv-payable-label">Total site payable</p>
+                <p id="workersTotalPayable" class="sv-payable-amount">₹0</p>
+              </div>
+              <button id="openSiteChitthiBtn" type="button" class="sv-whatsapp-cta">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-18">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+                </svg>
+                Share WhatsApp Slip
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STOCK TAB -->
+        <section id="tab-stock" class="sv-panel" role="tabpanel" hidden>
+          <div class="sv-sec-head">
+            <h2>Stock <span class="sv-sec-sub">site par aaya maal</span></h2>
+            <p id="lowStockBadge" class="sv-low-stock" hidden></p>
+          </div>
+          <ul id="stockTotalsList" class="sv-stock-list"></ul>
+          <div id="stockDeliveriesWrap" class="sv-deliveries-wrap" hidden>
+            <h3 class="sv-sub-heading">Recent Deliveries</h3>
+            <ul id="stockDeliveriesList" class="sv-ledger-list"></ul>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Voice Dock + Floating Assistant Drawer -->
+      <div class="sv-dock-anchor">
+        <!-- Floating Voice Assistant Drawer -->
+        <div id="voiceDrawerWrap" class="sv-drawer-wrap" hidden>
+          <section id="voiceDrawer" class="sv-drawer sv-rise" aria-label="Voice assistant" aria-live="polite">
+            <div class="sv-drawer-top">
+              <p class="sv-drawer-status">
+                <span id="drawerStatusDot" class="sv-status-dot"></span>
+                <span id="drawerStatusLabel">SiteVaani</span>
+              </p>
+              <div class="sv-drawer-right">
+                <div id="drawerWaveform" class="sv-waveform" hidden aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span>
+                </div>
+                <button id="replayAudioBtn" type="button" class="sv-mini-circle" title="Replay audio" aria-label="Replay spoken reply">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-16">
+                    <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+                    <path d="M16 9a5 5 0 0 1 0 6"/>
+                  </svg>
+                </button>
+                <button id="closeDrawerBtn" type="button" class="sv-mini-circle" aria-label="Close voice drawer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-16">
+                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <p id="drawerTranscript" class="sv-drawer-transcript" hidden></p>
+            <p id="drawerReply" class="sv-drawer-reply"></p>
+            <div id="quickReplyOptions" class="sv-quick-opts" hidden></div>
+            <div id="hisaabMiniCard" class="sv-hisaab-mini" hidden></div>
+          </section>
+        </div>
+
+        <!-- Bottom Voice Bar -->
+        <footer class="sv-dock">
+          <!-- Collapsible TRY Demo Phrases -->
+          <div class="sv-try-row">
+            <button id="tryToggleBtn" type="button" class="sv-try-btn" aria-expanded="true" aria-controls="demo-phrases">
+              Try
+              <svg id="tryChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-14">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="demo-phrases" class="sv-chips-scroll">
+              <button type="button" class="sv-chip" data-phrase="Ramesh ka aadha din, Sonu ko 500 kharchi, 100 bori UltraTech cement">Multi-Intent</button>
+              <button type="button" class="sv-chip" data-phrase="Nahi, Sonu ko 500 nahi 300 diya tha">Correction</button>
+              <button type="button" class="sv-chip" data-phrase="Raju ko 5000 kharchi diya">2 Rajus · ₹5000</button>
+              <button type="button" class="sv-chip" data-phrase="Sharma Ji site ka hisaab batao">Saturday Hisaab</button>
+            </div>
+          </div>
+
+          <!-- Expandable Hinglish Text Input -->
+          <div id="manualInputWrap" class="sv-manual-collapse" aria-hidden="true">
+            <div class="sv-manual-inner">
+              <form id="manualInputForm" class="sv-manual-form">
+                <label for="manualTextInput" class="sr-only">Hinglish mein likhiye</label>
+                <input
+                  id="manualTextInput"
+                  type="text"
+                  class="sv-manual-input"
+                  placeholder="Raju mistri aaya, Sonu ko 500 kharchi"
+                  autocomplete="off"
+                  enterkeyhint="send"
+                  maxlength="1000"
+                />
+                <button id="manualSendBtn" type="submit" class="sv-send-btn" disabled aria-label="Bhejein">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-20">
+                    <path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- 3-Column Mic Controls -->
+          <div class="sv-mic-grid">
+            <p id="micHintText" class="sv-mic-hint" aria-live="polite">Tap karein ya dabakar boliye</p>
+
+            <div class="sv-mic-well">
+              <button id="micBtn" type="button" class="sv-mic" data-pressed="false" aria-pressed="false" aria-label="Bolne ke liye dabaiye">
+                <span class="sv-mic-ring" aria-hidden="true"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-28">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="sv-dock-right">
+              <button id="undoLastBtn" type="button" class="sv-dock-circle" title="Undo last voice action" aria-label="Undo last action">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-18">
+                  <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>
+                </svg>
+              </button>
+              <button id="toggleKeyboardBtn" type="button" class="sv-dock-circle" aria-pressed="false" title="Type command manually" aria-label="Type karke likhiye">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-20">
+                  <path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/>
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Toast Container -->
+      <div id="toastStack" class="sv-toast-stack" role="status" aria-live="polite"></div>
+
+      <!-- Engine Info Sheet -->
+      <div id="engineModal" class="sv-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="engineModalTitle">
+        <div class="sv-sheet sv-drop">
+          <div class="sv-sheet-head">
+            <div>
+              <p class="sv-sheet-kicker">Voice engine</p>
+              <h2 id="engineModalTitle" class="sv-sheet-title">Local Voice Engine (Zero-Key Mode)</h2>
+            </div>
+            <button id="closeEngineModal" type="button" class="sv-mini-circle" aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="sv-svg-16"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <p class="sv-sheet-desc">Your voice becomes text in the browser, and SiteVaani's built-in Hinglish NLU parser turns it into haziri, kharchi and stock entries. Zero API keys, zero setup.</p>
+          <div class="sv-sheet-note">
+            <p class="sv-sheet-note-title">Optional Cloud AI mode</p>
+            <p class="sv-sheet-note-body">Set <code>GEMINI_API_KEY</code> in the environment to let Gemini normalize noisy Hinglish before the local rules commit entries.</p>
+          </div>
+          <p id="engineMicStatus" class="sv-engine-mic-status"></p>
+        </div>
+      </div>
+
+      <!-- WhatsApp Chitthi Slip Modal -->
+      <div id="slipModal" class="sv-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="slipModalTitle">
+        <div class="sv-chitthi-wrap sv-rise">
+          <button id="closeSlipModal" type="button" class="sv-chitthi-close" aria-label="Close slip modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="sv-svg-20"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+          <div id="slipChittyCard" class="sv-chitty">
+            <div class="sv-chitty-top">
+              <div class="sv-brand">
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="sv-logo-svg">
+                  <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#FFFFFF" stroke="currentColor" stroke-width="2" />
+                  <path d="M9.5 6.5v19" stroke="var(--sv-terra)" stroke-width="2" stroke-linecap="round" />
+                  <path d="M13 16h1.6l1.7-5.2 2.6 10.4 2.4-7.4 1.3 2.2H25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="sv-brand-name">SiteVaani</span>
+              </div>
+              <span class="sv-chitthi-tag">Hisaab chitthi</span>
+            </div>
+            <div id="slipChittyMeta" class="sv-chitthi-meta"></div>
+            <div class="sv-tear" aria-hidden="true"></div>
+            <div id="slipChittyBody"></div>
+            <div class="sv-tear" aria-hidden="true"></div>
+            <div id="slipChittyTotal" class="sv-chitthi-total"></div>
+          </div>
+          <div class="sv-chitthi-actions">
+            <button id="copySlipBtn" type="button" class="sv-btn-outline">Copy Slip</button>
+            <a id="whatsappLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="sv-btn-dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="sv-svg-18">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+              </svg>
+              Open WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Entry / Worker Rate Modal -->
+      <div id="editModal" class="sv-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+        <div class="sv-sheet sv-rise">
+          <div class="sv-sheet-head">
+            <div>
+              <p id="editModalKicker" class="sv-sheet-kicker">Edit entry</p>
+              <h2 id="editModalTitle" class="sv-sheet-title">Edit Entry</h2>
+            </div>
+            <button id="closeEditModal" type="button" class="sv-mini-circle" aria-label="Close edit modal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="sv-svg-16"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <form id="editEntryForm" class="sv-edit-form">
+            <p id="editEntrySubject" class="sv-edit-subject"></p>
+            <div id="editFieldsContainer" class="sv-edit-fields"></div>
+            <div class="sv-chitthi-actions">
+              <button id="cancelEditBtn" type="button" class="sv-btn-outline">Cancel</button>
+              <button type="submit" class="sv-btn-dark">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=7"></script>
+</body>
+</html>

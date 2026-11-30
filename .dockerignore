@@ -1,0 +1,9 @@
+.git/
+.venv/
+venv/
+.env
+sitevaani.db
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tests/
